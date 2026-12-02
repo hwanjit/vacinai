@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F6FA">
+  <meta name="description" content="VacinAí: uma consulta educativa para conferir sua vacinação, entender doses e conversar com a unidade de saúde.">
+  <title>VacinAí — Vacinação sem complicação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=unified-theme-20261117">
+  <script src="script.js?v=unified-theme-20261117" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#inicio" class="brand" data-view="home" aria-label="VacinAí — ir para o início">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span>Vacin<span class="brand-accent">Aí</span><span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button type="button" class="nav-link active" data-view="home" aria-current="page">Início</button>
+        <button type="button" class="nav-link" data-view="calendar">Calendário</button>
+        <button type="button" class="nav-link" data-view="sources">Fontes e orientações</button>
+      </nav>
+      <div class="header-actions" aria-label="Preferências da interface">
+        <button class="access-trigger theme-trigger" id="themeToggle" type="button" aria-pressed="false" aria-label="Ativar modo escuro" title="Ativar modo escuro"><span aria-hidden="true" id="themeIcon">☾</span><span id="themeLabel">Modo escuro</span></button>
+        <button class="access-trigger" id="accessToggle" type="button" aria-expanded="false" aria-controls="accessPanel"><span aria-hidden="true">✳</span><span>Acessibilidade</span></button>
+      </div>
+    </div>
+  </header>
+  <aside id="accessPanel" class="access-panel hidden" aria-label="Preferências de acessibilidade">
+    <div class="access-head"><h2>Acessibilidade</h2><button type="button" class="icon-button" id="accessClose" aria-label="Fechar opções de acessibilidade">×</button></div>
+    <p>Personalize sua leitura. Todas as funções principais também funcionam por teclado.</p>
+    <div class="access-grid">
+      <button type="button" id="fontIncrease" class="small-control" aria-label="Aumentar tamanho do texto">A+</button>
+      <button type="button" id="fontDecrease" class="small-control" aria-label="Diminuir tamanho do texto">A−</button>
+      <button type="button" id="contrastToggle" class="small-control" aria-pressed="false">◐ Alto contraste</button>
+      <button type="button" id="motionToggle" class="small-control" aria-pressed="false">◌ Menos movimento</button>
+    </div>
+    <div class="libras-actions">
+      <button type="button" id="vlibrasToggle" class="text-button">Ativar VLibras <span aria-hidden="true">↗</span></button>
+      <button type="button" id="handtalkToggle" class="text-button">Hand Talk (requer token) <span aria-hidden="true">↗</span></button>
+    </div>
+    <p class="access-small" id="accessStatus" role="status" aria-live="polite">O VLibras é um serviço externo que precisa de conexão. O Hand Talk requer licença e token.</p>
+    <div class="handtalk-config hidden" id="handtalkConfig">
+      <label for="handtalkToken">Token de acesso Hand Talk</label>
+      <input id="handtalkToken" type="text" autocomplete="off" placeholder="Cole seu token válido" aria-describedby="handtalkHelp">
+      <small id="handtalkHelp">O token não é armazenado pelo site. <a target="_blank" rel="noopener noreferrer" href="https://docs.handtalk.me/docs/introducao/instalacao/">Consultar a instalação oficial</a>.</small>
+      <button type="button" class="button button-primary button-small" id="handtalkLoad">Conectar Hand Talk</button>
+    </div>
+  </aside>
+
+  <div class="utility-ribbon" role="note"><span class="ribbon-icon" aria-hidden="true">i</span><strong>Uma orientação educativa. Não substitui a avaliação na unidade de saúde.</strong></div>
+  <main id="conteudo" tabindex="-1">
+    <section id="home" class="view home-view" aria-labelledby="homeTitle">
+      <div class="hero-wrap">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✳</span> Informação que cuida de você</div>
+            <h1 id="homeTitle">Sua saúde em dia começa <span class="hero-highlight">por aqui<span class="underline-swoosh" aria-hidden="true"></span></span>.</h1>
+            <p>Descubra o que vale conferir na sua carteira de vacinação. Sem cadastro, sem complicações e no seu ritmo.</p>
+            <div class="hero-cta">
+              <button class="button button-light" id="startButton" type="button">Conferir minha vacinação <span aria-hidden="true">↗</span></button>
+              <span class="hero-time"><span aria-hidden="true">◷</span> Questionário orientativo</span>
+            </div>
+            <p class="hero-subcopy">Para pessoas de 20 a 59 anos · Brasil</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-halo"></div><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+            <div class="art-tile tile-yellow"><span>✳</span></div><div class="art-tile tile-green"><span>✓</span></div>
+            <div class="art-card art-card-main"><div class="art-header"><span>MEU CUIDADO</span><span>•••</span></div><div class="art-shield"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 5c13 17 27 21 42 25v30c0 28-17 44-42 55C35 104 18 88 18 60V30C33 26 47 22 60 5Z" fill="#0cc96a"/><path d="M60 23c10 10 20 13 29 17v20c0 18-10 31-29 39-19-8-29-21-29-39V40c9-4 19-7 29-17Z" fill="#e8fff3"/><path d="M58 44v37M40 62h36" stroke="#12348b" stroke-width="13" stroke-linecap="round"/></svg></div><div class="art-label">Cuidar faz bem!</div><div class="art-mini-lines"><span></span><span></span></div></div>
+            <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✳</div>
+          </div>
+        </div>
+        <div class="hero-sticker" aria-hidden="true"><span>SEU CORPO<br>AGRADECE!</span><b>✷</b></div>
+      </div>
+      <div class="education-callout" role="note"><span aria-hidden="true">i</span><div><strong>Este é um material educativo.</strong><p>O VacinAí organiza informações para ajudar você a entender o que conferir. Ele não substitui a avaliação profissional, a carteira de vacinação nem a orientação da unidade de saúde.</p></div></div>
+      <div class="section-heading home-section-heading"><div><div class="overline">É SIMPLES ASSIM</div><h2>Três passos para se cuidar.</h2></div><p>Você responde, a gente organiza as informações e mostra onde buscar orientação.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><div class="step-top"><span class="step-num">01</span><span class="step-icon purple" aria-hidden="true">✍</span></div><h3>Conte sobre você</h3><p>Informe sua idade, algumas situações de saúde e o que sabe sobre suas vacinas.</p><div class="step-doodle" aria-hidden="true">〰</div></article>
+        <article class="step-card"><div class="step-top"><span class="step-num">02</span><span class="step-icon orange" aria-hidden="true">▦</span></div><h3>Confira seu histórico</h3><p>Responda ao questionário completo com “sim”, “não” ou “não sei”.</p><div class="step-doodle" aria-hidden="true">✽</div></article>
+        <article class="step-card"><div class="step-top"><span class="step-num">03</span><span class="step-icon mint" aria-hidden="true">✓</span></div><h3>Entenda os próximos passos</h3><p>Veja possíveis pendências, referências de vacinas e orientações para a UBS.</p><div class="step-doodle" aria-hidden="true">↗</div></article>
+      </div>
+      <div class="home-bottom"><div class="home-bottom-icon" aria-hidden="true">✳</div><div><h2>Não lembra se já tomou alguma vacina?</h2><p>Você pode responder “não sei”. A consulta não assume que você está sem proteção e ajuda a organizar o que conferir.</p></div><button type="button" class="button button-primary" data-view="calendar">Explorar calendário <span aria-hidden="true">↗</span></button></div>
+    </section>
+
+    <section id="profile" class="view hidden section-view" aria-labelledby="profileTitle">
+      <div class="stage-wrap"><div class="stage-head"><div><p class="overline">ETAPA 01 / 03</p><h1 id="profileTitle">Vamos começar por você.</h1><p>Essas respostas ajudam a contextualizar o calendário. Nenhum nome, CPF ou login é necessário.</p></div><div class="stage-burst" aria-hidden="true">✳</div></div>
+      <div class="education-callout compact" role="note"><span aria-hidden="true">i</span><div><strong>Consulta educativa — não substitui avaliação na unidade de saúde.</strong><p>Responda com base no que sabe. A equipe de vacinação deve conferir sua carteira e confirmar as indicações.</p></div></div>
+      <div class="step-progress" aria-label="Etapa 1 de 3"><div class="progress-caption"><strong>Seu perfil</strong><span>1 de 3 etapas</span></div><div class="progress-track"><span style="width:33.333%"></span></div></div>
+      <form class="form-panel" id="profileForm" novalidate>
+        <div class="profile-intro"><span class="mini-badge">01</span><div><h2>Algumas perguntas rápidas</h2><p>Responda todas as perguntas, inclusive quando não souber.</p></div></div>
+        <div class="profile-main-grid"><div class="field-block"><label for="age">Qual sua idade? <span class="required">*</span></label><div class="age-field"><input id="age" name="age" type="number" min="20" max="59" step="1" required inputmode="numeric" placeholder="Ex.: 28" aria-describedby="ageHint"><span>anos</span></div><small id="ageHint">Para pessoas de 20 a 59 anos. O PNI usa calendários diferentes para 20–24 e 25–59 anos.</small></div>
+        <fieldset class="field-block"><legend>Como você se identifica? <span class="required">*</span></legend><div class="gender-grid" id="genderOptions"><label class="radio-pill"><input type="radio" name="gender" value="Mulher cis" required><span>Mulher cis</span></label><label class="radio-pill"><input type="radio" name="gender" value="Mulher trans"><span>Mulher trans</span></label><label class="radio-pill"><input type="radio" name="gender" value="Homem cis"><span>Homem cis</span></label><label class="radio-pill"><input type="radio" name="gender" value="Homem trans"><span>Homem trans</span></label><label class="radio-pill"><input type="radio" name="gender" value="Outro"><span>Outro</span></label><label class="radio-pill"><input type="radio" name="gender" value="Prefiro não informar"><span>Prefiro não informar</span></label></div></fieldset></div>
+        <div class="profile-context"><h3>Informações que podem mudar as recomendações</h3><p>Essas situações não são diagnósticos. Marque a resposta que melhor descreve seu caso.</p><div id="riskQuestions" class="risk-grid"></div></div>
+        <div class="inline-tip gender-guidance"><span aria-hidden="true">ⓘ</span><div><strong>Identidade de gênero não é filtro de vacinação.</strong><p>Neste questionário, nenhuma vacina é classificada como exclusiva para homens ou mulheres por identidade de gênero. As indicações consideram idade, histórico, condições de saúde, exposição e gestação. Recomendações ligadas à gestação também se aplicam a homens trans e pessoas não binárias que estejam gestando. Responder sua identidade aqui não exclui nem adiciona vacinas automaticamente.</p></div></div>
+        <p class="error-summary" id="profileError" role="alert" tabindex="-1"></p>
+        <div class="form-actions"><button type="button" class="button button-outline" data-view="home">← Voltar</button><button type="submit" class="button button-primary">Ir para o questionário <span aria-hidden="true">→</span></button></div>
+      </form></div>
+    </section>
+
+    <section id="quiz" class="view hidden section-view" aria-labelledby="quizTitle">
+      <div class="stage-wrap"><div class="stage-head quiz-stage-head"><div><p class="overline">ETAPA 02 / 03</p><h1 id="quizTitle">Vamos conferir suas vacinas.</h1><p>Para cada uma, informe se recebeu alguma dose e, quando possível, quantas.</p></div><div class="stage-burst orange-burst" aria-hidden="true">✷</div></div>
+      <div class="education-callout compact" role="note"><span aria-hidden="true">i</span><div><strong>Este questionário é apenas educativo.</strong><p>Não define doses, intervalos ou contraindicações e não substitui a avaliação na unidade de saúde. “Não sei” é uma resposta válida.</p></div></div>
+      <div class="step-progress" aria-live="off"><div class="progress-caption"><strong id="quizStep">Pergunta 1</strong><span id="quizPercentage">0% respondido</span></div><div class="progress-track"><span id="quizProgress" style="width:0%"></span></div></div>
+      <div class="question-layout"><aside class="question-sidebar"><div class="sidebar-top"><span class="mini-badge">✳</span><h2>Seu caminho</h2><p id="questionGroupLabel">Vacinas de rotina</p></div><ol class="group-steps" id="groupSteps" aria-label="Grupos de vacinas"></ol><div class="sidebar-note"><strong>Dica!</strong><p>Não precisa adivinhar: “não sei” também é uma resposta válida.</p></div></aside>
+      <div class="question-panel"><div id="questionArea" aria-live="off"></div><p class="error-summary" id="quizError" role="alert" tabindex="-1"></p><p class="quiz-requirement" id="quizRequirement" role="status" aria-live="polite">Responda esta pergunta para liberar a próxima etapa.</p><div class="form-actions"><button type="button" class="button button-outline" id="quizBack">← Voltar</button><button type="button" class="button button-primary" id="quizNext" disabled>Continuar <span aria-hidden="true">→</span></button></div></div></div>
+      <div class="after-quiz-note">Uma orientação educativa. Não substitui a avaliação na unidade de saúde.</div>
+      </div>
+    </section>
+
+    <section id="result" class="view hidden section-view" aria-labelledby="resultTitle">
+      <div class="result-hero"><div><p class="overline">ETAPA 03 / 03 · RESULTADO EDUCATIVO</p><h1 id="resultTitle">Seu histórico, mais claro.</h1><p id="resultIntro">Confira o resumo das respostas.</p></div><span class="result-hero-symbol" aria-hidden="true">✳</span></div>
+      <div class="prominent-disclaimer" role="note"><span aria-hidden="true">!</span><div><strong>Uma orientação educativa. Não substitui a avaliação na unidade de saúde.</strong><p>Os resultados partem de informações declaradas. O perfil altera a organização das indicações, mas não confirma imunidade, não faz diagnóstico nem prescreve doses ou datas.</p></div></div>
+      <section id="personalizedPlan" class="personalized-plan" aria-label="Orientações organizadas para seu perfil"></section>
+      <div class="summary-grid" id="resultSummary"></div>
+      <div class="result-toolbar"><div><p class="overline">SUA CONSULTA</p><h2>O que merece atenção</h2></div><div class="filter-pills" id="resultFilters" role="group" aria-label="Filtrar resultados"><button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">Todas</button><button type="button" class="filter-pill" data-filter="attention" aria-pressed="false">Possível pendência</button><button type="button" class="filter-pill" data-filter="verify" aria-pressed="false">Verificar</button><button type="button" class="filter-pill" data-filter="reported" aria-pressed="false">Informado</button></div></div>
+      <p id="resultsCount" class="results-count" aria-live="polite"></p><div class="result-list" id="resultList"></div>
+      <p class="pdf-help">Ao abrir a janela de impressão, selecione <strong>Salvar como PDF</strong> para guardar uma cópia no seu dispositivo.</p>
+      <div id="pdfReport" class="pdf-report" aria-label="Relatório completo para salvar em PDF"></div>
+      <div class="next-steps"><div class="next-step-deco" aria-hidden="true">✦</div><div><p class="overline">PRÓXIMO PASSO</p><h2>Leve essas informações à sua unidade de saúde.</h2><p>Compare os registros com sua carteira e confirme quais doses são indicadas e quais intervalos se aplicam ao seu caso.</p><div class="button-row"><button type="button" class="button button-light" id="printResults">Gerar PDF da consulta ↗</button><button type="button" class="button button-ghost-white" id="restart">Refazer consulta</button></div></div></div>
+    </section>
+
+    <section id="calendar" class="view hidden section-view" aria-labelledby="calendarTitle"><div class="page-intro"><p class="overline">CONHECIMENTO É CUIDADO</p><h1 id="calendarTitle">Calendário de vacinação para adultos.</h1><p>Explore os imunizantes incluídos no calendário de adultos da SBIm 2026/2027 e situações especiais de vacinação. As indicações dependem do perfil individual.</p><span class="page-intro-shape" aria-hidden="true">✳</span></div>
+      <div class="prominent-disclaimer"><span aria-hidden="true">i</span><div><strong>Uma orientação educativa. Não substitui a avaliação na unidade de saúde.</strong><p>Nem todas as vacinas da SBIm são ofertadas universalmente pelo SUS. Não confunda recomendação geral, indicação especial e disponibilidade na rede pública.</p></div></div>
+      <div class="calendar-toolbar"><label for="calendarSearch">Buscar vacina</label><input id="calendarSearch" type="search" placeholder="Ex.: hepatite, dengue, reforço..." autocomplete="off"><div class="filter-pills" id="calendarFilters" role="group" aria-label="Filtrar calendário"><button type="button" class="filter-pill active" data-calendar-filter="all" aria-pressed="true">Todas</button><button type="button" class="filter-pill" data-calendar-filter="routine" aria-pressed="false">Rotina e histórico</button><button type="button" class="filter-pill" data-calendar-filter="conditional" aria-pressed="false">Conforme indicação</button><button type="button" class="filter-pill" data-calendar-filter="special" aria-pressed="false">Especiais</button></div></div>
+      <p class="results-count" id="calendarCount" aria-live="polite"></p><div id="calendarCards" class="calendar-grid"></div>
+      <div class="calendar-helper"><h2>Como funciona a recuperação de doses em atraso?</h2><div class="helper-grid"><article><span aria-hidden="true">01</span><h3>Confira o histórico</h3><p>Leve a caderneta ou consulte os registros disponíveis no Meu SUS Digital.</p></article><article><span aria-hidden="true">02</span><h3>Não reinicie por conta própria</h3><p>Em geral, esquemas atrasados são continuados, considerando doses anteriores válidas.</p></article><article><span aria-hidden="true">03</span><h3>Verifique os intervalos</h3><p>O profissional confere idade mínima, intervalos e eventuais contraindicações.</p></article></div></div>
+    </section>
+
+    <section id="sources" class="view hidden section-view" aria-labelledby="sourcesTitle"><div class="page-intro compact"><p class="overline">TRANSPARÊNCIA E INFORMAÇÃO</p><h1 id="sourcesTitle">Fontes, limites e acessibilidade.</h1><p>Entenda de onde vêm as orientações do VacinAí e como usar a consulta com segurança.</p></div>
+      <div class="sources-grid"><article class="source-card"><span class="source-symbol" aria-hidden="true">↗</span><h2>Ministério da Saúde</h2><p>Calendário Nacional de Vacinação 2026: públicos, esquemas e disponibilidade pelo SUS.</p><a href="https://www.gov.br/saude/pt-br/vacinacao/calendario" target="_blank" rel="noopener noreferrer">Consultar calendário do SUS ↗</a></article>
+      <article class="source-card"><span class="source-symbol" aria-hidden="true">↗</span><h2>SBIm 2026/2027</h2><p>Calendário recomendado para adultos, inclusive vacinas fora da oferta universal do SUS.</p><a href="https://sbim.org.br/images/calend-20-60mais-2026-27-260422-web.pdf_2026-04-22.pdf" target="_blank" rel="noopener noreferrer">Abrir calendário de adultos ↗</a></article>
+      <article class="source-card"><span class="source-symbol" aria-hidden="true">↗</span><h2>Recuperação de esquemas</h2><p>Referências SBIm para idades, intervalos mínimos e recuperação de doses.</p><a href="https://sbim.org.br/guias-de-vacinacao" target="_blank" rel="noopener noreferrer">Consultar guias SBIm ↗</a></article>
+      <article class="source-card"><span class="source-symbol" aria-hidden="true">↗</span><h2>Intervalos mínimos</h2><p>Regras gerais de coadministração e continuação de esquemas vacinais atrasados.</p><a href="https://vacinacaoemdia.com.br/co-administration-minimum-breaks.html" target="_blank" rel="noopener noreferrer">Consultar intervalos ↗</a></article></div>
+      <div class="faq-block"><h2>Dúvidas importantes</h2><details><summary>O resultado informa exatamente quais vacinas devo tomar?</summary><p>Não. O site organiza informações declaradas, identifica possíveis pendências e orienta a conferência do esquema. Uma avaliação profissional é necessária para definir doses, intervalos e contraindicações.</p></details><details><summary>Se eu não lembro de alguma dose, preciso recomeçar?</summary><p>Não necessariamente. Em geral, esquemas em atraso são continuados, sem repetir doses anteriores válidas. Procure registros da carteira e orientação da unidade de saúde.</p></details><details><summary>Todas as vacinas mencionadas são gratuitas no SUS?</summary><p>Não. O calendário da SBIm inclui recomendações para a rede privada e situações especiais; a disponibilidade no SUS depende do programa, faixa etária, grupos contemplados e regras vigentes.</p></details><details><summary>As minhas respostas ficam salvas?</summary><p>Não são enviadas a um servidor e são mantidas somente na memória da página enquanto ela está aberta. Ao atualizar ou fechar a página, podem se perder. A impressão ou PDF depende de uma ação sua.</p></details><details><summary>Como usar o VLibras ou o Hand Talk?</summary><p>Abra “Acessibilidade” no topo da página. O VLibras é carregado pelo serviço oficial quando solicitado. Para o Hand Talk, é necessário inserir um token válido do fornecedor. Ambos precisam de acesso à internet e podem não cobrir todas as necessidades de acessibilidade.</p></details></div>
+      <div class="notice-panel"><h2>Sobre esta versão</h2><p>Protótipo acadêmico do semestre 2026/2. O questionário cobre as vacinas listadas na referência de adultos SBIm 2026/2027 e acrescenta situações especiais exemplificativas. A classificação das respostas não é um motor clínico, e cada indicação precisa ser conferida antes de uso público como aconselhamento vacinal individual.</p><p>Revisão informativa das fontes: novembro de 2026.</p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-main"><div><div class="footer-logo"><span aria-hidden="true">✳</span> VacinAí.</div><p>Informação sem complicação. Cuidado com responsabilidade.</p></div><div class="footer-team"><strong>Tecnologia Aplicada ao Design I — 2026/2</strong><p>Kethelen Nascimento · Luan Melo · Taila Vittcoski</p></div></div><div class="footer-bottom"><span>Uma orientação educativa. Não substitui a avaliação na unidade de saúde.</span><span>Projeto acadêmico · Brasil</span></div></footer>
+  <div id="srAnnouncements" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
